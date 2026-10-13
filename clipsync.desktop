@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=Clipboard Sync (Deskflow helper)
+Comment=Syncs text clipboard with the Windows Deskflow server
+Exec=sh -c 'exec python3 "$HOME/clipsync/clipsync.py" >> "$HOME/clipsync/clipsync.log" 2>&1'
+X-GNOME-Autostart-enabled=true
+NoDisplay=true
