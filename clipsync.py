@@ -168,7 +168,9 @@ def main():
                             authed = True
                             log("authenticated")
                         else:
-                            drop("bad key")
+                            got = fr[5:] if fr.startswith(b"AUTH ") else fr
+                            shown = got[:3] + b"..." + got[-3:] if len(got) > 6 else got
+                            drop(f"bad key (got {len(got)} bytes {shown!r}, expected {len(key)})")
                             break
                     elif fr[:1] == b"T":
                         text = fr[1:].decode("utf-8", errors="replace")

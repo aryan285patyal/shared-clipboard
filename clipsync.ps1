@@ -52,6 +52,7 @@ function Disconnect($reason) {
     Log "disconnected: $reason"
     if ($script:client) { $script:client.Close() }
     $script:client = $null; $script:stream = $null; $script:buf.Clear()
+    Start-Sleep -Seconds 3   # don't hammer the Linux side (e.g. when the key is wrong)
 }
 
 Log "clipsync starting; target $LinuxHost`:$Port"
